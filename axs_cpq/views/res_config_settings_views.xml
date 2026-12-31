@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_axcpq" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.axcpq</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='sale_management']" position="inside">
+                <block title="Configure, Price, Quote" name="axcpq_setting_container">
+                    <setting id="axcpq_stock" string="Component Stock" help="How the configurator treats components that are short in stock.">
+                        <field name="axcpq_stock_policy" widget="radio"/>
+                    </setting>
+                    <setting id="axcpq_mo" string="Confirm Manufacturing Orders" help="Confirm the manufacturing orders created from configured products when the quotation is confirmed.">
+                        <field name="axcpq_confirm_mo"/>
+                    </setting>
+                    <setting id="axcpq_templates" string="CPQ Templates" help="Configurable products with their options, rules and prices.">
+                        <button name="%(axs_cpq.action_axcpq_template)d" type="action" string="Templates" icon="oi-arrow-right" class="btn-link"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

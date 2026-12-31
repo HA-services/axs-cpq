@@ -1,0 +1,182 @@
+.o_axcpq_layout {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    .o_axcpq_main {
+        flex: 1 1 auto;
+        min-width: 0;
+        > .o_field_widget {
+            display: block;
+            width: 100%;
+        }
+    }
+    .o_axcpq_side {
+        flex: 0 0 300px;
+        position: sticky;
+        top: 8px;
+    }
+    @media (max-width: 991.98px) {
+        flex-direction: column;
+        .o_axcpq_side {
+            flex-basis: auto;
+            width: 100%;
+            position: static;
+        }
+    }
+}
+
+.o_axcpq_price {
+    border-color: $o-brand-primary;
+    .o_axcpq_price_unit {
+        font-size: 1.9rem;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+    .o_axcpq_row {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 4px 0;
+    }
+    .o_axcpq_total {
+        border-top: 1px solid $border-color;
+        margin-top: 4px;
+        padding-top: 8px;
+    }
+}
+
+.o_axcpq_options {
+    .o_axcpq_pill {
+        display: inline-block;
+        padding: 1px 9px;
+        border-radius: 10px;
+        border: 1px solid $border-color;
+        font-size: 0.8em;
+        line-height: 1.5;
+        color: $body-color;
+        &.o_axcpq_pill_required {
+            background-color: $o-brand-primary;
+            border-color: $o-brand-primary;
+            color: #fff;
+        }
+    }
+    .o_axcpq_empty {
+        padding: 48px 16px;
+        text-align: center;
+        color: $text-muted;
+    }
+    .o_axcpq_section {
+        margin-bottom: 20px;
+    }
+    .o_axcpq_section_head {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 4px;
+        .o_axcpq_section_title {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .o_axcpq_section_issue {
+            margin-left: auto;
+            font-size: 0.9em;
+        }
+    }
+    .o_axcpq_section_help {
+        color: $text-muted;
+        margin-bottom: 8px;
+    }
+    .o_axcpq_cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 10px;
+    }
+    .o_axcpq_card {
+        border: 1px solid $border-color;
+        border-radius: 8px;
+        padding: 10px 12px;
+        cursor: pointer;
+        background-color: $o-view-background-color;
+        transition: border-color 0.15s, box-shadow 0.15s;
+        &:hover {
+            border-color: $o-brand-primary;
+        }
+        &.o_axcpq_selected {
+            border-color: $o-brand-primary;
+            box-shadow: inset 0 0 0 1px $o-brand-primary;
+            .o_axcpq_mark {
+                color: $o-brand-primary;
+            }
+        }
+        &.o_axcpq_mandatory,
+        &.o_axcpq_locked {
+            cursor: default;
+        }
+        &.o_axcpq_has_issue {
+            border-color: $danger;
+            box-shadow: inset 0 0 0 1px $danger;
+        }
+    }
+    .o_axcpq_card_top {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+    }
+    .o_axcpq_mark {
+        font-size: 1.2em;
+        color: $text-muted;
+        width: 18px;
+    }
+    .o_axcpq_card_body {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+    .o_axcpq_card_name {
+        font-weight: 600;
+    }
+    .o_axcpq_card_desc {
+        color: $text-muted;
+        font-size: 0.9em;
+    }
+    .o_axcpq_card_price {
+        white-space: nowrap;
+        font-weight: 600;
+    }
+    .o_axcpq_card_foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+        padding-left: 28px;
+        font-size: 0.85em;
+    }
+    .o_axcpq_tag {
+        color: $text-muted;
+    }
+    .o_axcpq_stock_ok {
+        color: $success;
+    }
+    .o_axcpq_stock_short {
+        color: $warning;
+        font-weight: 600;
+    }
+    .o_axcpq_qty {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin-left: auto;
+        input {
+            width: 64px;
+        }
+    }
+    .o_axcpq_card_issue {
+        margin-top: 6px;
+        padding-left: 28px;
+        color: $danger;
+        font-size: 0.85em;
+    }
+}

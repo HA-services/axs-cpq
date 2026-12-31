@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_axcpq_configuration_form" model="ir.ui.view">
+        <field name="name">axcpq.configuration.form</field>
+        <field name="model">axcpq.configuration</field>
+        <field name="arch" type="xml">
+            <form string="Product Configuration" class="o_axcpq_configuration_form">
+                <header>
+                    <button name="action_add_to_order" type="object" string="Create Quotation" class="btn-primary o_axcpq_add"
+                            invisible="locked or sale_order_id" data-hotkey="q"/>
+                    <button name="action_add_to_order" type="object" string="Update Quotation" class="btn-primary o_axcpq_add"
+                            invisible="locked or not sale_line_id" data-hotkey="q"/>
+                    <button name="action_add_to_order" type="object" string="Add to Quotation" class="btn-primary o_axcpq_add"
+                            invisible="locked or not sale_order_id or sale_line_id" data-hotkey="q"/>
+                    <button name="action_reset" type="object" string="Reset to Defaults" invisible="locked or not template_id"
+                            confirm="Restore the default options of this product?"/>
+                    <button name="action_print_summary" type="object" string="Print Summary" invisible="not template_id"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,quoted,confirmed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_order" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                                invisible="not sale_order_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Quotation</span>
+                                <span class="o_stat_value"><field name="sale_order_id" readonly="1" options="{'no_open': True}"/></span>
+                            </div>
+                        </button>
+                        <button name="action_view_productions" type="object" class="oe_stat_button" icon="fa-cogs"
+                                invisible="production_count == 0" groups="mrp.group_mrp_user">
+                            <field name="production_count" widget="statinfo" string="Manufacturing"/>
+                        </button>
+                    </div>
+                    <field name="locked" invisible="1"/>
+                    <field name="sale_line_id" invisible="1"/>
+                    <field name="is_valid" invisible="1"/>
+                    <field name="stock_short" invisible="1"/>
+                    <field name="check_data" invisible="1"/>
+                    <field name="allow_bom_override" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="image_128" widget="image" class="oe_avatar" readonly="1" invisible="not image_128"/>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="template_id" readonly="locked or sale_line_id" options="{'no_create': True}"
+                                   placeholder="Choose the product to configure"/>
+                            <field name="partner_id" readonly="locked or sale_order_id"/>
+                            <field name="quantity" readonly="locked"/>
+                            <field name="pricelist_id" readonly="locked or sale_order_id" groups="product.group_product_pricelist"/>
+                        </group>
+                        <group>
+                            <field name="user_id" readonly="locked"/>
+                            <field name="bom_type" readonly="locked or not allow_bom_override" invisible="not template_id"/>
+                        </group>
+                    </group>
+                    <div class="text-muted mb-3" invisible="not template_id"><field name="template_description"/></div>
+                    <div class="alert alert-warning o_axcpq_issues" role="alert" invisible="is_valid or not template_id">
+                        <strong>Please check the configuration</strong>
+                        <field name="issue_text" class="d-block mt-1"/>
+                    </div>
+                    <div class="alert alert-info o_axcpq_stock_alert" role="status" invisible="not stock_short or not is_valid">
+                        Some components are short in stock for this quantity. They can still be quoted.
+                    </div>
+                    <div class="o_axcpq_layout">
+                        <div class="o_axcpq_main">
+                            <field name="line_ids" widget="axcpq_options" nolabel="1" readonly="locked">
+                                <tree editable="bottom" create="0" delete="0">
+                                    <field name="option_id"/>
+                                    <field name="section_key"/>
+                                    <field name="section_name"/>
+                                    <field name="section_help"/>
+                                    <field name="section_required"/>
+                                    <field name="section_single"/>
+                                    <field name="option_ref"/>
+                                    <field name="section_ref"/>
+                                    <field name="name"/>
+                                    <field name="description"/>
+                                    <field name="mandatory"/>
+                                    <field name="qty_editable"/>
+                                    <field name="selected"/>
+                                    <field name="qty"/>
+                                    <field name="unit_price"/>
+                                    <field name="subtotal"/>
+                                    <field name="currency_id"/>
+                                    <field name="price_label"/>
+                                    <field name="stock_state"/>
+                                    <field name="stock_label"/>
+                                    <field name="product_id"/>
+                                </tree>
+                            </field>
+                        </div>
+                        <div class="o_axcpq_side" invisible="not template_id">
+                            <div class="o_axcpq_price card">
+                                <div class="card-body">
+                                    <div class="text-muted small text-uppercase">Unit price</div>
+                                    <div class="o_axcpq_price_unit"><field name="price_unit"/></div>
+                                    <div class="mt-2 o_axcpq_breakdown">
+                                        <div class="o_axcpq_row" invisible="not base_price">
+                                            <span>Base price</span><field name="base_price"/>
+                                        </div>
+                                        <div class="o_axcpq_row">
+                                            <span>Options</span><field name="component_total"/>
+                                        </div>
+                                        <div class="o_axcpq_row" invisible="not markup_amount">
+                                            <span>Markup</span><field name="markup_amount"/>
+                                        </div>
+                                        <div class="o_axcpq_row text-success" invisible="not discount_amount">
+                                            <span>Discount <field name="discount_names" class="d-block small text-muted"/></span>
+                                            <span>- <field name="discount_amount"/></span>
+                                        </div>
+                                        <div class="o_axcpq_row o_axcpq_total">
+                                            <strong>Total</strong><strong><field name="amount_total"/></strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <notebook invisible="not template_id">
+                        <page string="Operations" name="operations" invisible="bom_type != 'normal'">
+                            <field name="operation_ids" readonly="locked">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="workcenter_id"/>
+                                    <field name="duration"/>
+                                    <field name="source_id" column_invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" readonly="locked" placeholder="Added to the quotation line, e.g. engraving text or delivery wishes."/>
+                        </page>
+                        <page string="Manufacturing Data" name="technical" groups="mrp.group_mrp_user">
+                            <group>
+                                <field name="product_id"/>
+                                <field name="bom_id"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_axcpq_configuration_list" model="ir.ui.view">
+        <field name="name">axcpq.configuration.list</field>
+        <field name="model">axcpq.configuration</field>
+        <field name="arch" type="xml">
+            <tree string="Configurations">
+                <field name="name"/>
+                <field name="template_id"/>
+                <field name="partner_id"/>
+                <field name="sale_order_id" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="quantity"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="price_unit"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="state" widget="badge" decoration-info="state == 'quoted'" decoration-success="state == 'confirmed'" decoration-muted="state == 'cancelled'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_axcpq_configuration_search" model="ir.ui.view">
+        <field name="name">axcpq.configuration.search</field>
+        <field name="model">axcpq.configuration</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="template_id"/>
+                <field name="partner_id"/>
+                <field name="sale_order_id"/>
+                <field name="user_id"/>
+                <filter string="My Configurations" name="mine" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Quoted" name="quoted" domain="[('state', '=', 'quoted')]"/>
+                <filter string="Confirmed" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <group>
+                    <filter string="Product" name="group_template" context="{'group_by': 'template_id'}"/>
+                    <filter string="Customer" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Salesperson" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_axcpq_configuration_pivot" model="ir.ui.view">
+        <field name="name">axcpq.configuration.pivot</field>
+        <field name="model">axcpq.configuration</field>
+        <field name="arch" type="xml">
+            <pivot string="CPQ Analysis" sample="1">
+                <field name="template_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="amount_total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_axcpq_configuration_graph" model="ir.ui.view">
+        <field name="name">axcpq.configuration.graph</field>
+        <field name="model">axcpq.configuration</field>
+        <field name="arch" type="xml">
+            <graph string="CPQ Analysis" type="bar" sample="1">
+                <field name="template_id"/>
+                <field name="amount_total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_axcpq_configuration" model="ir.actions.act_window">
+        <field name="name">Configurations</field>
+        <field name="res_model">axcpq.configuration</field>
+        <field name="view_mode">tree,form,pivot,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Configure your first product</p>
+            <p>Choose a configurable product, pick its options and create the quotation in one click.</p>
+        </field>
+    </record>
+
+    <record id="action_axcpq_configure" model="ir.actions.act_window">
+        <field name="name">Configure Product</field>
+        <field name="res_model">axcpq.configuration</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <record id="action_axcpq_analysis" model="ir.actions.act_window">
+        <field name="name">CPQ Analysis</field>
+        <field name="res_model">axcpq.configuration</field>
+        <field name="view_mode">pivot,graph,tree</field>
+        <field name="context">{'search_default_confirmed': 1}</field>
+    </record>
+</odoo>
