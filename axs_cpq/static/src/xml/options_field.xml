@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="axs_cpq.OptionsField">
+        <div class="o_axcpq_options">
+            <div t-if="!this.list.records.length" class="o_axcpq_empty">
+                <i class="oi fs-3 d-block mb-2" data-icon="tune" role="img" aria-label="Options"/>
+                Choose a configurable product to see its options.
+            </div>
+            <section t-foreach="this.sections" t-as="section" t-key="section.key" class="o_axcpq_section">
+                <div class="o_axcpq_section_head">
+                    <h4 class="o_axcpq_section_title"><t t-out="section.name"/></h4>
+                    <span t-if="section.required" class="o_axcpq_pill o_axcpq_pill_required">Required</span>
+                    <span t-if="section.single" class="o_axcpq_pill">Choose one</span>
+                    <span t-else="" class="o_axcpq_pill">Choose any</span>
+                    <span t-if="section.issue" class="o_axcpq_section_issue text-danger"><t t-out="section.issue"/></span>
+                </div>
+                <p t-if="section.help" class="o_axcpq_section_help"><t t-out="section.help"/></p>
+                <div class="o_axcpq_cards">
+                    <div t-foreach="section.records" t-as="record" t-key="record.id"
+                         t-att-class="this.cardClass(record)" t-att-data-option="record.data.name"
+                         t-on-click="() => this.onToggle(section, record)">
+                        <div class="o_axcpq_card_top">
+                            <span class="o_axcpq_mark">
+                                <t t-if="record.data.mandatory"><i class="oi" data-icon="lock" title="Always included"/></t>
+                                <t t-elif="record.data.selected and section.single"><i class="oi" data-icon="check_circle" title="Selected"/></t>
+                                <t t-elif="record.data.selected"><i class="oi" data-icon="check_box" title="Selected"/></t>
+                                <t t-elif="section.single"><i class="oi" data-icon="radio_button_unchecked" title="Not selected"/></t>
+                                <t t-else=""><i class="oi" data-icon="check_box_outline_blank" title="Not selected"/></t>
+                            </span>
+                            <div class="o_axcpq_card_body">
+                                <div class="o_axcpq_card_name"><t t-out="record.data.name"/></div>
+                                <div t-if="record.data.description" class="o_axcpq_card_desc"><t t-out="record.data.description"/></div>
+                            </div>
+                            <div class="o_axcpq_card_price"><t t-out="record.data.price_label"/></div>
+                        </div>
+                        <div class="o_axcpq_card_foot">
+                            <span t-if="record.data.mandatory" class="o_axcpq_tag">Included</span>
+                            <span t-if="record.data.stock_state == 'ok'" class="o_axcpq_stock o_axcpq_stock_ok"><t t-out="record.data.stock_label"/></span>
+                            <span t-if="record.data.stock_state == 'short'" class="o_axcpq_stock o_axcpq_stock_short"><t t-out="record.data.stock_label"/></span>
+                            <span t-if="record.data.selected and record.data.qty_editable and !this.isLocked" class="o_axcpq_qty" t-on-click.stop="() => {}">
+                                <label>Qty</label>
+                                <input type="number" min="0" step="1" class="o_input" t-att-value="record.data.qty"
+                                       t-on-change="(ev) => this.onQuantity(record, ev)"/>
+                            </span>
+                            <span t-elif="record.data.selected and record.data.qty != 1" class="o_axcpq_tag">x <t t-out="record.data.qty"/></span>
+                        </div>
+                        <div t-if="this.issueOf(record)" class="o_axcpq_card_issue"><i class="oi" data-icon="warning" role="img" aria-label="Issue"/> <t t-out="this.issueOf(record)"/></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </t>
+</templates>

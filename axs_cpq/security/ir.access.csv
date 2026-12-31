@@ -1,0 +1,30 @@
+id,name,model_id,group_id/id,operation,domain
+access_axcpq_template_user,axcpq.template user,axcpq.template,sales_team.group_sale_salesman,r,
+access_axcpq_template_mrp,axcpq.template mrp,axcpq.template,mrp.group_mrp_user,r,
+access_axcpq_template_manager,axcpq.template manager,axcpq.template,axs_cpq.group_axcpq_manager,crud,
+access_axcpq_section_user,axcpq.section user,axcpq.section,sales_team.group_sale_salesman,r,
+access_axcpq_section_mrp,axcpq.section mrp,axcpq.section,mrp.group_mrp_user,r,
+access_axcpq_section_manager,axcpq.section manager,axcpq.section,axs_cpq.group_axcpq_manager,crud,
+access_axcpq_option_user,axcpq.option user,axcpq.option,sales_team.group_sale_salesman,r,
+access_axcpq_option_mrp,axcpq.option mrp,axcpq.option,mrp.group_mrp_user,r,
+access_axcpq_option_manager,axcpq.option manager,axcpq.option,axs_cpq.group_axcpq_manager,crud,
+access_axcpq_rule_user,axcpq.rule user,axcpq.rule,sales_team.group_sale_salesman,r,
+access_axcpq_rule_mrp,axcpq.rule mrp,axcpq.rule,mrp.group_mrp_user,r,
+access_axcpq_rule_manager,axcpq.rule manager,axcpq.rule,axs_cpq.group_axcpq_manager,crud,
+access_axcpq_price_rule_user,axcpq.price.rule user,axcpq.price.rule,sales_team.group_sale_salesman,r,
+access_axcpq_price_rule_mrp,axcpq.price.rule mrp,axcpq.price.rule,mrp.group_mrp_user,r,
+access_axcpq_price_rule_manager,axcpq.price.rule manager,axcpq.price.rule,axs_cpq.group_axcpq_manager,crud,
+access_axcpq_operation_user,axcpq.operation user,axcpq.operation,sales_team.group_sale_salesman,r,
+access_axcpq_operation_mrp,axcpq.operation mrp,axcpq.operation,mrp.group_mrp_user,r,
+access_axcpq_operation_manager,axcpq.operation manager,axcpq.operation,axs_cpq.group_axcpq_manager,crud,
+access_axcpq_configuration_user,axcpq.configuration user,axcpq.configuration,sales_team.group_sale_salesman,crud,"['|', ('user_id', '=', user.id), ('user_id', '=', False)]"
+access_axcpq_configuration_all,axcpq.configuration all,axcpq.configuration,sales_team.group_sale_salesman_all_leads,crud,
+access_axcpq_configuration_mrp,axcpq.configuration mrp,axcpq.configuration,mrp.group_mrp_user,r,
+access_axcpq_configuration_line_user,axcpq.configuration.line user,axcpq.configuration.line,sales_team.group_sale_salesman,crud,"['|', ('configuration_id.user_id', '=', user.id), ('configuration_id.user_id', '=', False)]"
+access_axcpq_configuration_line_all,axcpq.configuration.line all,axcpq.configuration.line,sales_team.group_sale_salesman_all_leads,crud,
+access_axcpq_configuration_line_mrp,axcpq.configuration.line mrp,axcpq.configuration.line,mrp.group_mrp_user,r,
+access_axcpq_configuration_operation_user,axcpq.configuration.operation user,axcpq.configuration.operation,sales_team.group_sale_salesman,crud,"['|', ('configuration_id.user_id', '=', user.id), ('configuration_id.user_id', '=', False)]"
+access_axcpq_configuration_operation_all,axcpq.configuration.operation all,axcpq.configuration.operation,sales_team.group_sale_salesman_all_leads,crud,
+access_axcpq_configuration_operation_mrp,axcpq.configuration.operation mrp,axcpq.configuration.operation,mrp.group_mrp_user,r,
+rule_axcpq_template_company,CPQ template: companies,axcpq.template,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_axcpq_configuration_company,Product configuration: companies,axcpq.configuration,,crud,"[('company_id', 'in', company_ids)]"
