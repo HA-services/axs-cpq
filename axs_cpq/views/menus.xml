@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_axcpq_root" name="CPQ" parent="sale.sale_menu_root" sequence="4" groups="sales_team.group_sale_salesman"/>
+    <menuitem id="menu_axcpq_configure" name="Configure Product" parent="menu_axcpq_root" action="action_axcpq_configure" sequence="1"/>
+    <menuitem id="menu_axcpq_configuration" name="Configurations" parent="menu_axcpq_root" action="action_axcpq_configuration" sequence="2"/>
+    <menuitem id="menu_axcpq_template" name="Templates" parent="menu_axcpq_root" action="action_axcpq_template" sequence="3" groups="axs_cpq.group_axcpq_manager"/>
+    <menuitem id="menu_axcpq_analysis" name="CPQ Analysis" parent="sale.menu_sale_report" action="action_axcpq_analysis" sequence="30" groups="sales_team.group_sale_manager"/>
+</odoo>
