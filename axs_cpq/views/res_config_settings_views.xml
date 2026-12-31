@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_axcpq" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.axcpq</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@data-key='sale_management']" position="inside">
+                <h2>Configure, Price, Quote</h2>
+                <div class="row mt16 o_settings_container" name="axcpq_setting_container">
+                    <div class="col-12 col-lg-6 o_setting_box" id="axcpq_stock">
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label">Component Stock</span>
+                            <div class="text-muted">How the configurator treats components that are short in stock.</div>
+                            <div class="content-group mt8"><field name="axcpq_stock_policy" widget="radio"/></div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axcpq_mo">
+                        <div class="o_setting_left_pane"><field name="axcpq_confirm_mo"/></div>
+                        <div class="o_setting_right_pane">
+                            <label for="axcpq_confirm_mo" string="Confirm Manufacturing Orders"/>
+                            <div class="text-muted">Confirm the manufacturing orders created from configured products when the quotation is confirmed.</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="axcpq_templates">
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label">CPQ Templates</span>
+                            <div class="text-muted">Configurable products with their options, rules and prices.</div>
+                            <div class="mt8"><button name="%(axs_cpq.action_axcpq_template)d" icon="fa-arrow-right" type="action" string="Templates" class="btn-link"/></div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
